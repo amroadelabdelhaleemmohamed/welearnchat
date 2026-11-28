@@ -1,0 +1,11 @@
+name: _
+publish_to: none
+
+environment:
+  sdk: '^3.12.2'
+
+workspace:
+  - edu_chat_client
+  - edu_chat_server
+  - edu_chat_flutter
+
