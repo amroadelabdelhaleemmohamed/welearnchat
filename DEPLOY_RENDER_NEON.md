@@ -145,7 +145,39 @@ allowedOrigins:
 
 ---
 
-## 6. قيود الخطة المجانية — اقرأها قبل أول يوم دراسي
+## 6. لو Render طلب بطاقة ائتمان
+
+Render حاليًا يطلب إضافة بطاقة للتحقق حتى عند اختيار خطة Free، وهذه ليست مشكلة في حسابك — بل سلوك عام اشتكى منه آخرون في نوفمبر 2026 على [صفحة اقتراحات Render](https://feedback.render.com/features/p/allow-free-web-services-without-credit-card-verification).
+
+بدائل بدون بطاقة:
+
+### أ) تشغيل السيرفر على جهازك + نفق مجاني (جاهز الآن)
+
+قاعدة البيانات تبقى على Neon، والسيرفر يعمل على جهازك بنفس وضع الإنتاج:
+
+```powershell
+cd D:\scr\edu\edu_chat
+.\run-server.ps1 -NeonHost "ep-xxxx.us-east-2.aws.neon.tech" -NeonPassword "<كلمة مرور Neon>"
+```
+
+- على نفس شبكة الواي فاي: ابنِ التطبيق بـ `--dart-define=SERVER_URL=http://<IP الجهاز>:8080/` (السكربت يطبع الـ IP).
+- للوصول من خارج الشبكة، افتح نفقًا مجانيًا بدون بطاقة:
+
+| النفق | الأمر | الرابط | ملاحظة |
+|---|---|---|---|
+| **Tailscale Funnel** (مستحسن) | ثبّت Tailscale ثم `tailscale funnel 8080` | `https://<اسم-الجهاز>.<tailnet>.ts.net` | رابط ثابت، HTTPS صالح، WebSocket يعمل، خطة Personal مجانية |
+| ngrok | `ngrok http 8080 --domain=<نطاقك-المجاني>.ngrok-free.app` | ثابت | نطاق مجاني واحد لكل حساب |
+| Cloudflare Tunnel (سريع) | `cloudflared tunnel --url http://localhost:8080` | `https://xxx.trycloudflare.com` | يتغيّر كل تشغيل ⇒ تحتاج إعادة بناء الرابط في التطبيق |
+
+العيب الوحيد: الجهاز لازم يفضل شغّال طوال ساعات الدراسة. الميزة: صفر تكلفة وصفر بطاقة.
+
+### ب) بطاقة لاحقًا
+
+الملفات جاهزة، فمتى توفّرت بطاقة: `git push` ثم **New → Blueprint** وينتهي النشر في ~10 دقائق (خطة Free تخصم 1 دولار تحقق فقط ولا تُحاسب عليه).
+
+---
+
+## 7. قيود الخطة المجانية — اقرأها قبل أول يوم دراسي
 
 | القيود | الأثر العملي | التخفيف |
 |---|---|---|
@@ -166,7 +198,7 @@ pg_dump "postgresql://neondb_owner@ep-xxxx.us-east-2.aws.neon.tech/neondb?sslmod
 
 ---
 
-## 7. تحديث الخادم بعد أي تعديل
+## 8. تحديث الخادم بعد أي تعديل
 
 كل `git push` إلى `main` يُعيد النشر تلقائيًا. الترحيلات الجديدة تُطبَّق وحدها عند الإقلاع (`--apply-migrations`).
 
@@ -182,7 +214,7 @@ git add -A; git commit -m "migration: ..."; git push
 
 ---
 
-## 8. قائمة تحقق سريعة
+## 9. قائمة تحقق سريعة
 
 - [ ] مشروع Neon أُنشئ، والاتصال المباشر (بدون `-pooler`) مسجّل.
 - [ ] الكود مدفوع إلى GitHub و`passwords.yaml` غير مرفوع.
