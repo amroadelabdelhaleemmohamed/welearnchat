@@ -1,0 +1,12 @@
+# Build context kept small: the image only needs the server package, the lock
+# file and the migrations.
+.git
+.gitignore
+**/.dart_tool
+**/build
+**/.serverpod
+**/doc
+edu_chat_flutter
+edu_chat_server/web/app
+edu_chat_server/config/passwords.yaml
+edu_chat_server/test

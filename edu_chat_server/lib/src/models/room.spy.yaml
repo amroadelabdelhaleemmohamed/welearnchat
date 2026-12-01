@@ -1,0 +1,18 @@
+class: Room
+table: room
+fields:
+  id: UuidValue?, defaultPersist=random
+  schoolId: UuidValue
+  type: RoomType
+  name: String
+  gradeLevel: String?
+  academicYear: String
+  isOpen: bool
+  studentMessagePolicy: StudentMessagePolicy
+  joinCode: String?
+  joinCodeRotatedAt: DateTime?
+  contactPhone: String?
+  createdAt: DateTime
+indexes:
+  room_join_code_idx:
+    fields: joinCode

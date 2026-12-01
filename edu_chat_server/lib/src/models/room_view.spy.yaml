@@ -1,0 +1,7 @@
+class: RoomView
+fields:
+  room: Room
+  member: RoomMember?
+  unreadCount: int
+  pendingCount: int
+  isChatEnabled: bool

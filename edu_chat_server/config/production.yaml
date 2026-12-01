@@ -1,69 +1,69 @@
-# This is the configuration file for your production environment.
-# Typically, you will want to route the traffic through a load balancer
-# which adds SSL security through https. If you use Serverpod's standard
-# Terraform scripts to deploy your server, all you need to change in
-# this file is the examplepod.com domain name.
+# Production configuration.
+#
+# Every value below can be overridden at runtime by an environment variable,
+# which is how this server is deployed on Render + Neon. See DEPLOY_RENDER_NEON.md
+# in the repository root for the exact list of variables.
+#
+#   apiServer.port          <- SERVERPOD_API_SERVER_PORT
+#   apiServer.publicHost    <- SERVERPOD_API_SERVER_PUBLIC_HOST
+#   apiServer.publicPort    <- SERVERPOD_API_SERVER_PUBLIC_PORT
+#   apiServer.publicScheme  <- SERVERPOD_API_SERVER_PUBLIC_SCHEME
+#   database.host           <- SERVERPOD_DATABASE_HOST
+#   database.port           <- SERVERPOD_DATABASE_PORT
+#   database.name           <- SERVERPOD_DATABASE_NAME
+#   database.user           <- SERVERPOD_DATABASE_USER
+#   database.requireSsl     <- SERVERPOD_DATABASE_REQUIRE_SSL
+#   passwords               <- SERVERPOD_PASSWORD_<key>
 
-# Configuration for the main API server.
+# Configuration for the main API server. The container entrypoint replaces the
+# port with the one the hosting platform publishes ($PORT).
 apiServer:
   port: 8080
-  publicHost: api.examplepod.com
+  publicHost: api.examplepod.com # replaced by the platform hostname at runtime
   publicPort: 443
   publicScheme: https
 
-# Configuration for the Insights server.
+# Configuration for the Insights server. Internal only: the free hosting plan
+# publishes a single port, so Insights is not reachable from the internet.
 insightsServer:
   port: 8081
   publicHost: insights.examplepod.com
   publicPort: 443
   publicScheme: https
 
-# Configuration for the web server.
+# Configuration for the web server. Internal only for the same reason. The
+# Flutter web build is published separately (Cloudflare Pages) or served from
+# the API host at a later stage.
 webServer:
   port: 8082
   publicHost: app.examplepod.com
   publicPort: 443
   publicScheme: https
 
-# This is the database setup for your servers. The default for the Google Cloud
-# Engine Terraform configuration is to connect on a private IP address.
-# If you are connecting on a public IP (e.g. on AWS or Google Cloud Run), you
-# connect on the public IP of the database e.g. database.examplepod.com.
+# Neon requires TLS. Use the *direct* endpoint (no "-pooler" in the host) so
+# migrations and long-lived sessions behave normally.
 database:
-  host: database.private-production.examplepod.com
+  host: database.private-production.examplepod.com # SERVERPOD_DATABASE_HOST
   port: 5432
   name: serverpod
   user: postgres
   requireSsl: true
-  #isUnixSocket: true # defaults to false
-  #maxConnectionCount: 10 # Defaults to 10, a negative or null value removes the limit
-
+  maxConnectionCount: 10
 
 maxRequestSize: 524288 # The maximum size of requests allowed in bytes
 
+# Console logs go to stdout, which is what the hosting platform collects.
 sessionLogs:
-  consoleEnabled: false
-# persistentEnabled: true
-# consoleLogFormat: json # Defaults to "json", options are "text" or "json"
+  consoleEnabled: true
+  consoleLogFormat: text
 
 #futureCall:
 #  enabled: true # Defaults to true, set to false to disable scheduling and running future calls
-#  executionEnabled: true # Defaults to true
-#  concurrencyLimit: 1 # Defaults to 1, a negative or null value removes the limit
+#  executionEnabled: true
+#  concurrencyLimit: 1
 #  scanInterval: 5000 # Unit in milliseconds, defaults to 5000
 
-# Recommended when serving web clients: keeps auth tokens in httpOnly
-# cookies. Without this, web tokens live in JavaScript-readable storage,
-# where any XSS can steal them. Web clients opt in with
-# `client.cookieAuth = true`. Requires `allowedOrigins`; browsers from
-# origins not in the list lose cross-origin access, including to public
-# endpoints.
-#authCookie:
-#  sameSite: lax # Defaults to "lax", options are "strict" or "none"
-#  #name: serverpod_auth # Defaults to "serverpod_auth"
-#  #refreshName: serverpod_auth_refresh # Defaults to "<name>_refresh"
-#  #domain: examplepod.com # Defaults to host-only; set to share across subdomains
-#  #path: / # Defaults to "/"
-#  #secure: true # Defaults to true; the cookie is only sent over https
+# Uncomment when a Flutter *web* build is hosted on a different origin than the
+# API. Mobile builds do not need it.
 #allowedOrigins:
-#  - https://app.examplepod.com # The origin serving your Flutter web app
+#  - https://your-web-app.pages.dev

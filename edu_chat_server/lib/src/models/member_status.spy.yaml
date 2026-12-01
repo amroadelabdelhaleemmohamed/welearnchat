@@ -1,0 +1,5 @@
+enum: MemberStatus
+values:
+  - active
+  - frozen
+  - removed

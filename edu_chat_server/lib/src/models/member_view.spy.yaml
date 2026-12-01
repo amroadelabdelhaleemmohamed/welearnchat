@@ -1,0 +1,9 @@
+class: MemberView
+fields:
+  member: RoomMember
+  fullName: String
+  email: String
+  phoneNumber: String?
+  instituteName: String?
+  departmentName: String?
+  regionName: String?

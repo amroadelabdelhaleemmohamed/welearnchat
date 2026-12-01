@@ -1,0 +1,15 @@
+class: ModerationAudit
+table: moderation_audit
+fields:
+  id: UuidValue?, defaultPersist=random
+  actorId: UuidValue
+  actorName: String
+  roomId: UuidValue?
+  action: String
+  targetType: String?
+  targetId: String?
+  details: String?
+  createdAt: DateTime
+indexes:
+  moderation_audit_room_idx:
+    fields: roomId, createdAt

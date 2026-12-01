@@ -1,0 +1,22 @@
+class: RoomMember
+table: room_member
+fields:
+  id: UuidValue?, defaultPersist=random
+  roomId: UuidValue
+  userId: UuidValue
+  role: AppRole
+  subjectName: String?
+  status: MemberStatus
+  frozenUntil: DateTime?
+  joinedAt: DateTime
+  lastReadAt: DateTime?
+  lastReadMessageId: UuidValue?
+  studentMessagesVisibleOn: String?
+  removedAt: DateTime?
+  removedBy: UuidValue?
+indexes:
+  room_member_room_user_idx:
+    fields: roomId, userId
+    unique: true
+  room_member_user_idx:
+    fields: userId

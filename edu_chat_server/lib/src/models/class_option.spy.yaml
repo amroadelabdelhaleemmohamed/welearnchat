@@ -1,0 +1,6 @@
+class: ClassOption
+fields:
+  id: UuidValue
+  name: String
+  gradeLevel: String?
+  academicYear: String

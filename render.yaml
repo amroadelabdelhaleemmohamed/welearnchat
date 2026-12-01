@@ -1,0 +1,51 @@
+# Render Blueprint for the EduChat Serverpod API.
+#
+# Neon (free Postgres) is external: create the database first, then paste its
+# host/user/password when Render asks for the values marked "sync: false".
+# Full walkthrough: DEPLOY_RENDER_NEON.md
+services:
+  - type: web
+    name: welearnchat-api
+    runtime: docker
+    plan: free
+    region: ohio # matches the Neon project region: AWS US East 2 (Ohio)
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./edu_chat_server/Dockerfile
+    autoDeploy: true
+    envVars:
+      # Serverpod run flags, consumed by the container entrypoint.
+      - key: runmode
+        value: production
+      - key: serverid
+        value: main
+      - key: logging
+        value: normal
+      - key: role
+        value: monolith
+
+      # Neon connection details (Dashboard -> Connect -> copy the *direct* host,
+      # i.e. without the "-pooler" suffix).
+      - key: SERVERPOD_DATABASE_HOST
+        sync: false
+      - key: SERVERPOD_DATABASE_PORT
+        value: 5432
+      - key: SERVERPOD_DATABASE_NAME
+        value: neondb
+      - key: SERVERPOD_DATABASE_USER
+        value: neondb_owner
+      - key: SERVERPOD_DATABASE_REQUIRE_SSL
+        value: true
+
+      # Secrets. The database password comes from Neon; the rest are generated
+      # once by Render and then never change.
+      - key: SERVERPOD_PASSWORD_database
+        sync: false
+      - key: SERVERPOD_PASSWORD_serviceSecret
+        generateValue: true
+      - key: SERVERPOD_PASSWORD_emailSecretHashPepper
+        generateValue: true
+      - key: SERVERPOD_PASSWORD_jwtHmacSha512PrivateKey
+        generateValue: true
+      - key: SERVERPOD_PASSWORD_jwtRefreshTokenHashPepper
+        generateValue: true

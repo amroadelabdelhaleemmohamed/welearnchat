@@ -1,0 +1,6 @@
+enum: MessageStatus
+values:
+  - pending
+  - visible
+  - hidden
+  - deleted

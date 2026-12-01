@@ -1,0 +1,6 @@
+enum: AppRole
+values:
+  - admin
+  - supervisor
+  - teacher
+  - student

@@ -13,5 +13,51 @@ emailIdp:
   - hasAccount:
 jwtRefresh:
   - refreshAccessToken:
-greeting:
-  - hello:
+account:
+  - me:
+  - register:
+  - updateProfile:
+  - claimAdmin:
+admin:
+  - setGlobalChatEnabled:
+  - globalChatEnabled:
+  - setRoomOpen:
+  - createRoom:
+  - assignTeacher:
+  - setTeacherSubject:
+  - assignSupervisor:
+  - rooms:
+  - users:
+  - setUserRole:
+  - clearRoomMessages:
+  - auditLog:
+catalog:
+  - load:
+message:
+  - send:
+  - history:
+  - markRead:
+  - deleteOwn:
+moderation:
+  - pending:
+  - allowedStudentsToday:
+  - setStudentMessagesVisible:
+  - approve:
+  - hide:
+  - freeze:
+  - unfreeze:
+  - remove:
+  - restore:
+room:
+  - myRooms:
+  - joinByClass:
+  - joinByCode:
+  - rotateJoinCode:
+  - roster:
+  - addMember:
+  - searchMembers:
+  - members:
+stream:
+  - watchRoom:
+  - watchModeration:
+  - watchMe:

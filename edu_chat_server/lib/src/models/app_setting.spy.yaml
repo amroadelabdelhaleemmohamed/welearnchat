@@ -1,0 +1,11 @@
+class: AppSetting
+table: app_setting
+fields:
+  id: UuidValue?, defaultPersist=random
+  key: String
+  value: String
+  updatedAt: DateTime
+indexes:
+  app_setting_key_idx:
+    fields: key
+    unique: true

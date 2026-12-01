@@ -1,0 +1,11 @@
+enum: ChatEventKind
+values:
+  - messageNew
+  - messageApproved
+  - messageRemoved
+  - roomCleared
+  - availabilityChanged
+  - systemNotice
+  - pendingNew
+  - queueCountChanged
+  - memberStatusChanged

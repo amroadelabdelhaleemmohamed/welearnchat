@@ -29,11 +29,14 @@ dependencies:
   cupertino_icons: ^1.0.5
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   google_fonts: ^8.1.0
   edu_chat_client:
     path: ../edu_chat_client
   serverpod_flutter: 4.1.2
   serverpod_auth_idp_flutter: 4.1.2
+  serverpod_auth_core_client: 4.1.2
 
 dev_dependencies:
   # Used for agents to drive the app through the Dart MCP
@@ -69,6 +72,7 @@ flutter:
   # https://flutter.dev/assets-and-images/#from-packages
   assets:
     - assets/config.json
+    - assets/app_logo.jpg
 
   # To add custom fonts to your application, add a fonts section here,
   # in this "flutter" section. Each entry in this list should have a

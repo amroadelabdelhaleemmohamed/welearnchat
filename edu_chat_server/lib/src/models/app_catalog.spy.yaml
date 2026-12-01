@@ -1,0 +1,4 @@
+class: AppCatalog
+fields:
+  classes: List<ClassOption>
+  needsAdmin: bool

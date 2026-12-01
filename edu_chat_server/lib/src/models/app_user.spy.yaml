@@ -1,0 +1,21 @@
+class: AppUser
+table: app_user
+fields:
+  id: UuidValue?, defaultPersist=random
+  authUserId: String
+  email: String
+  fullName: String
+  role: AppRole
+  isActive: bool
+  instituteName: String?
+  departmentName: String?
+  regionName: String?
+  phoneNumber: String?
+  createdAt: DateTime
+indexes:
+  app_user_auth_idx:
+    fields: authUserId
+    unique: true
+  app_user_email_idx:
+    fields: email
+    unique: true

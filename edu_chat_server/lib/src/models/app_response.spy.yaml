@@ -1,0 +1,6 @@
+class: AppResponse
+fields:
+  ok: bool
+  code: String?
+  text: String?
+  count: int?

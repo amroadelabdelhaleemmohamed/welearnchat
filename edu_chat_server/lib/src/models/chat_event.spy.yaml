@@ -1,0 +1,9 @@
+class: ChatEvent
+fields:
+  kind: ChatEventKind
+  message: ChatMessage?
+  text: String?
+  count: int?
+  isOpen: bool?
+  memberStatus: MemberStatus?
+  frozenUntil: DateTime?

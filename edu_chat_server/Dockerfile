@@ -54,5 +54,17 @@ EXPOSE 8080
 EXPOSE 8081
 EXPOSE 8082
 
-# Define the entrypoint command
-ENTRYPOINT ./bin/server --mode=$runmode --server-id=$serverid --logging=$logging --role=$role
+# Define the entrypoint command.
+#
+# Hosting platforms (Render, Koyeb, Cloud Run...) publish a single port through
+# the $PORT variable, while Serverpod reads its ports from SERVERPOD_* env vars.
+# We therefore forward $PORT to the API server and keep the insights/web ports
+# internal. Public host is taken from the platform when it exposes one.
+#
+# --apply-migrations runs the pending migrations from ./migrations before the
+# server starts accepting requests, so a fresh database is created on first boot.
+ENTRYPOINT export SERVERPOD_API_SERVER_PORT="${PORT:-${SERVERPOD_API_SERVER_PORT:-8080}}"; \
+  export SERVERPOD_API_SERVER_PUBLIC_HOST="${SERVERPOD_API_SERVER_PUBLIC_HOST:-${RENDER_EXTERNAL_HOSTNAME:-localhost}}"; \
+  export SERVERPOD_API_SERVER_PUBLIC_PORT="${SERVERPOD_API_SERVER_PUBLIC_PORT:-443}"; \
+  export SERVERPOD_API_SERVER_PUBLIC_SCHEME="${SERVERPOD_API_SERVER_PUBLIC_SCHEME:-https}"; \
+  exec ./bin/server --mode="$runmode" --server-id="$serverid" --logging="$logging" --role="$role" --apply-migrations

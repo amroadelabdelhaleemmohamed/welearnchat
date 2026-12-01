@@ -1,0 +1,22 @@
+class: ChatMessage
+table: chat_message
+fields:
+  id: UuidValue?, defaultPersist=random
+  roomId: UuidValue
+  senderId: UuidValue
+  senderName: String
+  senderRole: AppRole?
+  subjectName: String?
+  content: String
+  status: MessageStatus
+  type: MessageType
+  moderatedBy: UuidValue?
+  moderatedAt: DateTime?
+  hiddenReason: String?
+  createdAt: DateTime
+  deletedAt: DateTime?
+indexes:
+  chat_message_room_created_idx:
+    fields: roomId, createdAt
+  chat_message_room_status_idx:
+    fields: roomId, status
