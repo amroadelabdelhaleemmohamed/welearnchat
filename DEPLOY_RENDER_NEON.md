@@ -26,18 +26,18 @@
 
 1. ادخل إلى [neon.com](https://neon.com) ثم **New Project**.
 2. الاسم: `edu-chat`.
-3. **Region**: اختر `AWS eu-central-1 (Frankfurt)` لتكون قريبة من خدمة Render في فرانكفورت.
+3. **Region**: مشروعك أُنشئ في `AWS US East 2 (Ohio)`، وهذا مطابق لمنطقة خدمة Render في `render.yaml` (`region: ohio`). أبقِ الاثنين في نفس المنطقة.
 4. بعد الإنشاء اضغط **Connect** وأطفئ مفتاح **Connection pooling** (نحتاج الاتصال المباشر، لأن Serverpod ينفّذ الترحيلات ويحتفظ بجلسات طويلة، ومجمّع PgBouncer في وضع transaction قد يقطع الجلسات).
 5. سجّل القيم التالية من نص الاتصال:
 
 ```text
-postgresql://neondb_owner:PASSWORD@ep-xxxx-xxxx.eu-central-1.aws.neon.tech/neondb?sslmode=require
+postgresql://neondb_owner:PASSWORD@ep-xxxx-xxxx.us-east-2.aws.neon.tech/neondb?sslmode=require
                   ^user          ^password  ^host (بدون -pooler)                    ^db name
 ```
 
 | القيمة | المتغير على Render |
 |---|---|
-| `ep-xxxx.eu-central-1.aws.neon.tech` | `SERVERPOD_DATABASE_HOST` |
+| `ep-xxxx.us-east-2.aws.neon.tech` | `SERVERPOD_DATABASE_HOST` |
 | `neondb` | `SERVERPOD_DATABASE_NAME` (القيمة الافتراضية في `render.yaml`) |
 | `neondb_owner` | `SERVERPOD_DATABASE_USER` (القيمة الافتراضية) |
 | كلمة المرور | `SERVERPOD_PASSWORD_database` |
@@ -48,21 +48,14 @@ postgresql://neondb_owner:PASSWORD@ep-xxxx-xxxx.eu-central-1.aws.neon.tech/neond
 
 ## 2. رفع الكود إلى GitHub
 
-المستودع موجود محليًا ولم يُربط بأي Remote بعد:
+المستودع <https://github.com/amroadelabdelhaleemmohamed/welearnchat> أُنشئ بالفعل وهو فارغ، والـ Remote والفرع `main` والالتزام الأول جاهزون محليًا. تبقّى **الدفع فقط**، ويحتاج تسجيل دخولك إلى GitHub:
 
 ```powershell
 cd D:\scr\edu\edu_chat
-git add -A
-git commit -m "EduChat: server, mobile app and deployment files"
-git branch -M main
-```
-
-أنشئ مستودعًا فارغًا باسم `edu-chat` على GitHub (بدون README)، ثم:
-
-```powershell
-git remote add origin https://github.com/<USERNAME>/edu-chat.git
 git push -u origin main
 ```
+
+ستفتح نافذة تسجيل دخول GitHub (Git Credential Manager) أول مرة، وبعدها تُحفظ بيانات الاعتماد ولا تُطلب مرة أخرى.
 
 > تنبيه أمني: `edu_chat_server/config/passwords.yaml` مستثنى في `.gitignore`، فلا ترفعه ولا تحذفه من الاستثناء. كل الأسرار تأتي من متغيرات البيئة.
 
@@ -70,15 +63,17 @@ git push -u origin main
 
 ## 3. النشر على Render
 
-1. ادخل إلى [dashboard.render.com](https://dashboard.render.com) ثم **New → Blueprint**.
-2. اربط حساب GitHub واختر مستودع `edu-chat`.
-3. سيقرأ Render ملف `render.yaml` ويعرض خدمة واحدة اسمها `edu-chat-api` بخطة Free.
-4. سيسألك عن القيم المعلّمة `sync: false`:
+1. ادخل إلى [dashboard.render.com](https://dashboard.render.com).
+2. من الزاوية العلوية اليمنى اضغط **+ New** ثم اختر **Blueprint**.
+   > شاشة «Create a new Service» التي تعرض بطاقات Static Sites / Web Services / Postgres لا تحتوي خيار Blueprint؛ هو في قائمة **+ New** المنسدلة فقط، ويظهر بعد ربط حساب GitHub.
+3. اربط حساب GitHub واختر مستودع `welearnchat` (لازم يكون فيه `render.yaml` في الجذر — أي بعد `git push`).
+4. سيقرأ Render ملف `render.yaml` ويعرض خدمة واحدة اسمها `welearnchat-api` بخطة Free.
+5. سيسألك عن القيم المعلّمة `sync: false`:
    - `SERVERPOD_DATABASE_HOST` → مضيف Neon.
    - `SERVERPOD_PASSWORD_database` → كلمة مرور Neon.
    - بقية الأسرار يولّدها Render تلقائيًا (`generateValue: true`) ولا تُعرض لك بعد ذلك.
-5. اضغط **Apply**. أول بناء يستغرق عادة 6–12 دقيقة (تنزيل تبعيات Dart ثم ترجمة السيرفر إلى ملف تنفيذي).
-6. بعد انتهاء النشر افتح **Logs**. العلامات التي تعني نجاحًا:
+6. اضغط **Apply**. أول بناء يستغرق عادة 6–12 دقيقة (تنزيل تبعيات Dart ثم ترجمة السيرفر إلى ملف تنفيذي).
+7. بعد انتهاء النشر افتح **Logs**. العلامات التي تعني نجاحًا:
 
 ```text
 Applying migrations...
@@ -86,10 +81,10 @@ Serverpod version: 4.1.2
 Serverpod API server started on port <PORT>
 ```
 
-7. رابط الخدمة سيكون بالشكل:
+8. رابط الخدمة سيكون بالشكل:
 
 ```text
-https://edu-chat-api.onrender.com
+https://welearnchat-api.onrender.com
 ```
 
 ### ما يفعله الحاوية عند كل إقلاع
@@ -113,10 +108,10 @@ https://edu-chat-api.onrender.com
 cd D:\scr\edu\edu_chat\edu_chat_flutter
 
 # تجربة سريعة على جهاز موصول
-flutter run --dart-define=SERVER_URL=https://edu-chat-api.onrender.com/
+flutter run --dart-define=SERVER_URL=https://welearnchat-api.onrender.com/
 
 # ملف APK للإصدار
-flutter build apk --release --dart-define=SERVER_URL=https://edu-chat-api.onrender.com/
+flutter build apk --release --dart-define=SERVER_URL=https://welearnchat-api.onrender.com/
 ```
 
 المسار الناتج:
@@ -128,7 +123,7 @@ build\app\outputs\flutter-apk\app-release.apk
 للتشغيل على الويب لاحقًا:
 
 ```powershell
-flutter build web --release --dart-define=SERVER_URL=https://edu-chat-api.onrender.com/
+flutter build web --release --dart-define=SERVER_URL=https://welearnchat-api.onrender.com/
 ```
 
 لو استضفت نسخة الويب على نطاق مختلف (Cloudflare Pages مثلًا)، فعّل في `config/production.yaml`:
@@ -165,7 +160,7 @@ allowedOrigins:
 
 ```powershell
 $env:PGPASSWORD = "<neon-password>"
-pg_dump "postgresql://neondb_owner@ep-xxxx.eu-central-1.aws.neon.tech/neondb?sslmode=require" `
+pg_dump "postgresql://neondb_owner@ep-xxxx.us-east-2.aws.neon.tech/neondb?sslmode=require" `
   -Fc -f "edu_chat_$(Get-Date -Format yyyy-MM-dd).dump"
 ```
 
@@ -193,6 +188,6 @@ git add -A; git commit -m "migration: ..."; git push
 - [ ] الكود مدفوع إلى GitHub و`passwords.yaml` غير مرفوع.
 - [ ] Render Blueprint أُنشئ وقرأ `render.yaml`.
 - [ ] اللوج يحتوي `Applying migrations` ثم `Serverpod API server started`.
-- [ ] `curl https://edu-chat-api.onrender.com` يُرجع ردًّا من السيرفر (لا مهلة).
+- [ ] `curl https://welearnchat-api.onrender.com` يُرجع ردًّا من السيرفر (لا مهلة).
 - [ ] التطبيق بُني بـ `--dart-define=SERVER_URL=https://...onrender.com/`.
 - [ ] تسجيل حساب + تعيين مدير + إنشاء صف + إرسال رسالة من طالب وموافقة المعلم عليها.
